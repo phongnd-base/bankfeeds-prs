@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Feeds Presentation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Navigation Controls -->
+        <div class="navigation">
+            <button class="nav-btn prev-btn" id="prevBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            <button class="nav-btn next-btn" id="nextBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Slide Counter -->
+        <div class="slide-counter" id="slideCounter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">9</span>
+        </div>
+
+        <!-- Slides Container -->
+        <div class="slides-wrapper" id="slidesWrapper">
+            
+            <!-- Slide 1: Title Slide -->
+            <div class="slide active" data-slide="1">
+                <div class="slide-content center">
+                    <div class="fade-in">
+                        <h1 class="main-title">Bank Feeds</h1>
+                        <p class="subtitle">Hệ thống theo dõi số dư tài khoản ngân hàng được Service hóa</p>
+                        <div class="title-decoration"></div>
+                        <div class="team-members">
+                            <p class="team-label">Nhóm thực hiện:</p>
+                            <div class="members-list">
+                                <span class="member">Phi Hùng</span>
+                                <span class="member">Phong</span>
+                                <span class="member">My</span>
+                                <span class="member">Thủy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-background gradient-1"></div>
+            </div>
+
+            <!-- Slide 2: Agenda -->
+            <div class="slide" data-slide="2">
+                <div class="slide-content center">
+                    <div class="fade-in">
+                        <h2 class="slide-title">Agenda</h2>
+                        <div class="agenda-container">
+                            <div class="agenda-item">
+                                <div class="agenda-number">01</div>
+                                <div class="agenda-content">
+                                    <h3>Hiện trạng</h3>
+                                    <p>Tình hình hiện tại của Bankfeeds</p>
+                                </div>
+                            </div>
+                            <div class="agenda-item">
+                                <div class="agenda-number">02</div>
+                                <div class="agenda-content">
+                                    <h3>Rework Bankfeeds</h3>
+                                    <p>Service-oriented data structure</p>
+                                </div>
+                            </div>
+                            <div class="agenda-item">
+                                <div class="agenda-number">03</div>
+                                <div class="agenda-content">
+                                    <h3>Kiến trúc hệ thống</h3>
+                                    <p>Thiết kế và các thành phần chính</p>
+                                </div>
+                            </div>
+                            <div class="agenda-item">
+                                <div class="agenda-number">04</div>
+                                <div class="agenda-content">
+                                    <h3>Demo</h3>
+                                    <p>Trình diễn Extract thông tin từ SMS</p>
+                                </div>
+                            </div>
+                            <div class="agenda-item">
+                                <div class="agenda-number">05</div>
+                                <div class="agenda-content">
+                                    <h3>Tính năng và Ứng dụng</h3>
+                                    <p>Tính năng chính và use cases thực tế</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-background gradient-agenda"></div>
+            </div>
+
+            <!-- Slide 3: Current Status -->
+            <div class="slide" data-slide="3">
+                <div class="slide-content">
+                    <div class="fade-in">
+                        <h2 class="slide-title">Tổng quan Bankfeeds</h2>
+                        <div class="screenshot-container">
+                            <img src="image.png" alt="Bankfeeds Application Screenshot" class="screenshot-image">
+                        </div>
+                        <div class="key-points">
+                            <div class="point-item">
+                                <span class="point-icon">🏢</span>
+                                <div>
+                                    <h4>Thực trạng doanh nghiệp</h4>
+                                    <ul>
+                                        <li>Nhiều tài khoản ngân hàng</li>
+                                        <li>Giao dịch mua bán hàng ngày</li>
+                                        <li>Số lượng lớn, liên tục</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="point-item">
+                                <span class="point-icon">⚠️</span>
+                                <div>
+                                    <h4>Thách thức</h4>
+                                    <ul>
+                                        <li>Khó theo dõi số dư real-time</li>
+                                        <li>Nhập liệu thủ công tốn thời gian</li>
+                                        <li>Dễ sai sót</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="point-item">
+                                <span class="point-icon">✅</span>
+                                <div>
+                                    <h4>Giải pháp - Bankfeeds</h4>
+                                    <ul>
+                                        <li>Tự động nhận SMS ngân hàng</li>
+                                        <li>Monitor số dư real-time</li>
+                                        <li>Tạo transaction tự động</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-background gradient-2"></div>
+            </div>
+
+            <!-- Slide 4: Service-Oriented Idea -->
+            <div class="slide" data-slide="4">
+                <div class="slide-content">
+                    <div class="fade-in">
+                        <div class="rework-header-section">
+                            <div class="rocket-icon">🚀</div>
+                            <h2 class="slide-title-rework">Rework Bankfeeds</h2>
+                            <p class="slide-subtitle-rework">Kiến trúc hiện đại, mở và dễ dàng mở rộng</p>
+                        </div>
+                        
+                        <div class="comparison-container">
+                            <!-- Base Bankfeeds Card -->
+                            <div class="comparison-card base-card">
+                                <div class="card-header-rework">
+                                    <div class="header-icon base-icon">🏛️</div>
+                                    <h3>Base Bankfeeds</h3>
+                                </div>
+                                
+                                <div class="card-badge old-badge">Cũ</div>
+                                
+                                <div class="card-body-rework">
+                                    <h4>• Kiến trúc đóng</h4>
+                                    <ul class="feature-list-rework">
+                                        <li>• Module tích hợp chặt</li>
+                                        <li>• Dữ liệu phân tán</li>
+                                        <li>• Khó bảo trì</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- Transformation Arrow -->
+                            <div class="transformation-arrow">
+                                <div class="arrow-container">
+                                    <div class="rework-badge-center">
+                                        <span class="badge-text">REWORK</span>
+                                        <div class="badge-glow"></div>
+                                    </div>
+                                    <div class="arrow-line">
+                                        <span class="arrow-tip">→</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Rework Bankfeeds Card -->
+                            <div class="comparison-card rework-card">
+                                <div class="card-header-rework">
+                                    <div class="header-icon rework-icon">⚡</div>
+                                    <h3>Rework Bankfeeds</h3>
+                                </div>
+                                
+                                <div class="card-badge new-badge">Mới</div>
+                                
+                                <div class="card-body-rework">
+                                    <h4>✓ Service hóa dữ liệu</h4>
+                                    <ul class="feature-list-rework success">
+                                        <li>✓ Kiến trúc mở</li>
+                                        <li>✓ Service hóa dữ liệu</li>
+                                        <li>✓ Sẵn sàng cho AI Agent</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Service Integration Section -->
+                        <div class="service-integration-section">
+                            <div class="integration-title">
+                                <span class="title-icon">🔗</span>
+                                <h3>Service hóa - Tại sao quan trọng?</h3>
+                            </div>
+                            <div class="integration-grid">
+                                <div class="integration-item">
+                                    <div class="item-icon">🤖</div>
+                                    <div class="item-content">
+                                        <h4>Hỗ trợ AI Agent</h4>
+                                        <p>API chuẩn hóa, dễ tích hợp với các AI Agent</p>
+                                    </div>
+                                </div>
+                                <div class="integration-item">
+                                    <div class="item-icon">📡</div>
+                                    <div class="item-content">
+                                        <h4>Dễ bảo trì</h4>
+                                        <p>Mỗi service quản lý một phần, dễ update và fix bug</p>
+                                    </div>
+                                </div>
+                                <div class="integration-item">
+                                    <div class="item-icon">🚀</div>
+                                    <div class="item-content">
+                                        <h4>Dễ mở rộng</h4>
+                                        <p>Thêm tính năng mới không ảnh hưởng hệ thống cũ</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-background gradient-3"></div>
+            </div>
+
+            <!-- Slide 5: Base Bankfeeds Mobile App -->
+            <div class="slide" data-slide="5">
+                <div class="slide-content">
+                    <div class="fade-in">
+                        <div class="mobile-app-layout">
+                            <div class="mobile-app-content">
+                                <div class="app-header">
+                                    <div class="app-icon">📱</div>
+                                    <div>
+                                        <h2 class="app-title">Base Bankfeeds Mobile App</h2>
+                                        <p class="app-subtitle">Ứng dụng giám sát SMS ngân hàng</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="app-features-grid">
+                                    <!-- Feature 1 -->
+                                    <div class="app-feature-card setup">
+                                        <div class="feature-icon-app">📱</div>
+                                        <div class="feature-content-app">
+                                            <h3>Cài đặt & Cấu hình</h3>
+                                            <ul class="feature-list-app">
+                                                <li>→ User cài đặt app trên thiết bị</li>
+                                                <li>→ Cấp quyền đọc SMS</li>
+                                                <li>→ Cấu hình tài khoản và server</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Feature 2 -->
+                                    <div class="app-feature-card auto">
+                                        <div class="feature-icon-app">⚡</div>
+                                        <div class="feature-content-app">
+                                            <h3>Hoạt động tự động</h3>
+                                            <ul class="feature-list-app">
+                                                <li>→ Lắng nghe SMS từ ngân hàng</li>
+                                                <li>→ Tự động forward lên server</li>
+                                                <li>→ Xử lý real-time 24/7</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Feature 3 -->
+                                    <div class="app-feature-card process">
+                                        <div class="feature-icon-app">💾</div>
+                                        <div class="feature-content-app">
+                                            <h3>Xử lý trên Server</h3>
+                                            <ul class="feature-list-app">
+                                                <li>→ Nhận SMS từ mobile app</li>
+                                                <li>→ Matching với rule đã định nghĩa</li>
+                                                <li>→ Parse thông tin giao dịch</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Feature 4 -->
+                                    <div class="app-feature-card result">
+                                        <div class="feature-icon-app">📊</div>
+                                        <div class="feature-content-app">
+                                            <h3>Tạo Transaction</h3>
+                                            <ul class="feature-list-app">
+                                                <li>→ Tạo bản ghi giao dịch</li>
+                                                <li>→ Cập nhật số dư tài khoản</li>
+                                                <li>→ Đồng bộ với Base system</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="app-footer-note">
+                                    <span class="note-icon">📸</span>
+                                    <span>Hình ảnh minh họa</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mobile-app-screenshot">
+                                <div class="phone-frame">
+                                    <div class="phone-screen">
+                                        <img src="mobile-screenshot.png" alt="Mobile App Screenshot" class="screenshot-mobile" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                        <div class="screenshot-placeholder-mobile" style="display: none;">
+                                            <div class="placeholder-icon">📱</div>
+                                            <p>Mobile App Screenshot</p>
+                                            <span class="placeholder-hint-small">Thêm file: mobile-screenshot.png</span>
+                                        </div>
+                                    </div>
+                                    <div class="phone-notch"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-background gradient-4"></div>
+            </div>
+
+            <!-- Slide 6: Architecture -->
+            <div class="slide" data-slide="6">
+                <div class="slide-content">
+                    <div class="fade-in">
+                        <h2 class="slide-title">Kiến trúc hệ thống</h2>
+                        
+                        <div class="architecture-flow-horizontal">
+                            <!-- Row 1: SMS và App Forward -->
+                            <div class="flow-horizontal-row just-left">
+                                <div class="flow-box blue-box">
+                                    <div class="box-badge">1</div>
+                                    <div class="box-icon">📱</div>
+                                    <h3>SMS đến điện thoại</h3>
+                                    <p>Ngân hàng gửi thông báo</p>
+                                </div>
+                                
+                                <div class="horizontal-arrow">
+                                    <svg width="60" height="60" viewBox="0 0 60 60">
+                                        <path d="M10 30 L45 30 M38 23 L45 30 L38 37" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none"/>
+                                    </svg>
+                                </div>
+                                
+                                <div class="flow-box purple-box">
+                                    <div class="box-badge">2</div>
+                                    <div class="box-icon">⚡</div>
+                                    <h3>App Forward SMS</h3>
+                                    <p>Tự động gửi lên server</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Vertical Arrow -->
+                            <div class="vertical-arrow-down">
+                                <svg width="60" height="50" viewBox="0 0 60 50">
+                                    <path d="M30 5 L30 40 M23 33 L30 40 L37 33" stroke="rgba(16, 185, 129, 0.6)" stroke-width="2" fill="none"/>
+                                </svg>
+                            </div>
+                            
+                            <!-- Row 2: API Gateway (Center) -->
+                            <div class="flow-horizontal-row center-row just-left" style="padding-left: 16%;">
+                                <div class="flow-box green-box large-box">
+                                    <div class="box-badge">3</div>
+                                    <div class="box-icon">🔌</div>
+                                    <h3>Bankfeeds</h3>
+                                    <p>Auth & Route</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Vertical Arrow -->
+                            <div class="vertical-arrow-down">
+                                <svg width="60" height="50" viewBox="0 0 60 50">
+                                    <path d="M30 5 L30 40 M23 33 L30 40 L37 33" stroke="rgba(251, 146, 60, 0.6)" stroke-width="2" fill="none"/>
+                                </svg>
+                            </div>
+                            
+                            <!-- Row 3: Rule Matching và Create Transaction -->
+                            <div class="flow-horizontal-row">
+                                <div class="flow-box orange-box">
+                                    <div class="box-badge">4</div>
+                                    <div class="box-icon">🎯</div>
+                                    <h3>Rule Matching</h3>
+                                    <p>Parse & Match rules</p>
+                                </div>
+                                
+                                <div class="horizontal-arrow">
+                                    <svg width="60" height="60" viewBox="0 0 60 60">
+                                        <path d="M10 30 L45 30 M38 23 L45 30 L38 37" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none"/>
+                                    </svg>
+                                </div>
+                                
+                                <div class="flow-box pink-box">
+                                    <div class="box-badge">5</div>
+                                    <div class="box-icon">📄</div>
+                                    <h3>Create Transaction</h3>
+                                    <p>Tạo bản ghi giao dịch</p>
+                                </div>
+
+								 <div class="horizontal-arrow">
+                                    <svg width="60" height="60" viewBox="0 0 60 60">
+                                        <path d="M10 30 L45 30 M38 23 L45 30 L38 37" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none"/>
+                                    </svg>
+                                </div>
+
+								<div class="flow-horizontal-row center-row">
+									<div class="flow-box cyan-box large-box">
+										<div class="box-badge">6</div>
+										<div class="box-icon">✅</div>
+										<h3>Cập nhật số dư</h3>
+										<p>Đồng bộ với Base system</p>
+									</div>
+                            	</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-background gradient-5"></div>
+            </div>
+
+            <!-- Slide 7: SMS Extraction -->
+            <div class="slide" data-slide="7">
+                <div class="slide-content">
+                    <div class="fade-in">
+                        <h2 class="slide-title">Extract thông tin từ SMS ngân hàng</h2>
+                        <div class="sms-extraction-grid">
+                            <!-- Step 1 -->
+                            <div class="extraction-step">
+                                <div class="step-header">
+                                    <div class="step-number-small">1</div>
+                                    <h3>SMS từ ngân hàng</h3>
+                                </div>
+                                <div class="sms-example">
+                                    <p class="sms-text">TK 1234567890 -500,000 VND<br>tai STARBUCKS HN<br>Luc 15:30 17/11/2025<br>SD: 10,500,000 VND</p>
+                                </div>
+                            </div>
+
+                            <div class="arrow-right">→</div>
+
+                            <!-- Step 2 -->
+                            <div class="extraction-step">
+                                <div class="step-header">
+                                    <div class="step-number-small">2</div>
+                                    <h3>Rule Matching</h3>
+                                </div>
+                                <div class="rules-compact">
+                                    <div class="rule-compact match">
+                                        <span class="rule-badge-small">✓</span>
+                                        <div>
+                                            <p class="rule-name">Rule #1: ACB Debit</p>
+                                            <p class="rule-pattern">TK * -* VND tai *</p>
+                                        </div>
+                                    </div>
+                                    <div class="rule-compact skip">
+                                        <span class="rule-badge-small">○</span>
+                                        <div>
+                                            <p class="rule-name">Rule #2: VCB Debit</p>
+                                        </div>
+                                    </div>
+                                    <div class="rule-compact skip">
+                                        <span class="rule-badge-small">○</span>
+                                        <div>
+                                            <p class="rule-name">Rule #3: TPBank Credit</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="arrow-right">→</div>
+
+                            <!-- Step 3 -->
+                            <div class="extraction-step">
+                                <div class="step-header">
+                                    <div class="step-number-small">3</div>
+                                    <h3>Dữ liệu extract</h3>
+                                </div>
+                                <div class="extracted-data-compact">
+                                    <div class="data-row-compact">
+                                        <span class="data-label-small">Account</span>
+                                        <span class="data-value-small">1234567890</span>
+                                    </div>
+                                    <div class="data-row-compact">
+                                        <span class="data-label-small">Amount</span>
+                                        <span class="data-value-small negative">-500,000</span>
+                                    </div>
+                                    <div class="data-row-compact">
+                                        <span class="data-label-small">Merchant</span>
+                                        <span class="data-value-small">STARBUCKS HN</span>
+                                    </div>
+                                    <div class="data-row-compact">
+                                        <span class="data-label-small">Balance</span>
+                                        <span class="data-value-small positive">10,500,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tech-note">
+                            <p>🎯 <strong>Tìm kiếm chính xác nhất:</strong> Tìm kiếm Rule có nội dung phù hợp nhất</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-background gradient-6"></div>
+            </div>
+
+            <!-- Slide 8: Live Demo -->
+            <div class="slide" data-slide="8">
+                <div class="slide-content center">
+                    <div class="fade-in">
+                        <div class="demo-header">
+                            <div class="demo-icon">🎬</div>
+                            <h2 class="demo-title">Live Demo</h2>
+                        </div>
+                        
+                        <div class="demo-container">
+                            <h3 class="demo-subtitle">Nội dung demo</h3>
+                            
+                            <div class="demo-grid">
+                                <!-- Demo 1: Mobile App -->
+                                <div class="demo-card mobile">
+                                    <div class="demo-card-icon">�</div>
+                                    <h3>1. Mobile App</h3>
+                                    <ul class="demo-list">
+                                        <li>• Cài đặt và cấu hình</li>
+                                        <li>• Cấp quyền SMS</li>
+                                        <li>• Kết nối với server</li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Demo 2: SMS Forwarding -->
+                                <div class="demo-card forwarding">
+                                    <div class="demo-card-icon">⚡</div>
+                                    <h3>2. SMS Forwarding</h3>
+                                    <ul class="demo-list">
+                                        <li>• Nhận SMS từ ngân hàng</li>
+                                        <li>• Tự động forward</li>
+                                        <li>• Xem logs real-time</li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Demo 3: Rule Matching -->
+                                <div class="demo-card rule">
+                                    <div class="demo-card-icon">🎯</div>
+                                    <h3>3. Rule Matching</h3>
+                                    <ul class="demo-list">
+                                        <li>• Quản lý rules</li>
+                                        <li>• Test rule matching</li>
+                                        <li>• Xem kết quả parse</li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Demo 4: Transactions -->
+                                <div class="demo-card transaction">
+                                    <div class="demo-card-icon">📄</div>
+                                    <h3>4. Transactions</h3>
+                                    <ul class="demo-list">
+                                        <li>• Xem transactions</li>
+                                        <li>• Theo dõi số dư</li>
+                                        <li>• Reports & Analytics</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-background gradient-7"></div>
+            </div>
+
+            <!-- Slide 9: Use Cases & Demo -->
+            <div class="slide" data-slide="9">
+                <div class="slide-content center">
+                    <div class="fade-in">
+                        <h2 class="cta-title">Ứng dụng thực tế</h2>
+                        <div class="use-cases">
+                            <div class="use-case-item">
+                                <div class="use-case-icon">🏦</div>
+                                <h3>Quản lý tài chính cá nhân</h3>
+                                <p>App di động kết nối Bankfeeds để tracking chi tiêu tự động</p>
+                            </div>
+                            <div class="use-case-item">
+                                <div class="use-case-icon">🤖</div>
+                                <h3>AI Financial Assistant</h3>
+                                <p>Chatbot AI phân tích thói quen chi tiêu và tư vấn tài chính</p>
+                            </div>
+                            <div class="use-case-item">
+                                <div class="use-case-icon">📊</div>
+                                <h3>Business Dashboard</h3>
+                                <p>Doanh nghiệp theo dõi dòng tiền và báo cáo tài chính realtime</p>
+                            </div>
+                        </div>
+                        <div class="cta-buttons">
+                            <button class="btn btn-primary">Xem Demo</button>
+                            <button class="btn btn-secondary">Tìm hiểu thêm</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-background gradient-8"></div>
+            </div>
+
+        </div>
+
+        <!-- Slide Indicators -->
+        <div class="slide-indicators" id="slideIndicators">
+            <span class="indicator active" data-slide="1"></span>
+            <span class="indicator" data-slide="2"></span>
+            <span class="indicator" data-slide="3"></span>
+            <span class="indicator" data-slide="4"></span>
+            <span class="indicator" data-slide="5"></span>
+            <span class="indicator" data-slide="6"></span>
+            <span class="indicator" data-slide="7"></span>
+            <span class="indicator" data-slide="8"></span>
+            <span class="indicator" data-slide="9"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
